@@ -55,6 +55,15 @@ class _ExpensesState extends State<Expenses> {
 
   @override
   Widget build(BuildContext context) {
+    Widget mainContect = const Center(
+      child: Text("No expenses found. Click + to add one!"),
+    );
+    if (_registeredExpenses.isNotEmpty) {
+      mainContect = ExpensesList(
+            onRemoveExpense: _removeExpense,
+            expenses: _registeredExpenses,
+        );
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text("Expense Tracker"),
@@ -66,11 +75,7 @@ class _ExpensesState extends State<Expenses> {
         children: [
           Text("Chart Here..."),
           Expanded(
-            child: ExpensesList(
-              onRemoveExpense: _removeExpense,
-              expenses: _registeredExpenses,
-            ),
-          ),
+            child: mainContect,),
         ],
       ),
     );
