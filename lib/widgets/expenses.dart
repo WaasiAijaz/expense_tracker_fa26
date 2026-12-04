@@ -1,3 +1,4 @@
+
 import 'package:expense_tracker_fa26/widgets/chart/chart.dart';
 import 'package:expense_tracker_fa26/widgets/expenses_list/expenses_list.dart';
 import 'package:expense_tracker_fa26/models/expense.dart';
@@ -37,13 +38,14 @@ class _ExpensesState extends State<Expenses> {
               _registeredExpenses.insert(expenseIndex, expense);
             });
           },
-        )
+        ),
       ),
     );
   }
 
   void _openAddExpenseOverlay() {
     showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
       builder: (ctx) => NewExpense(onAddExpense: _addExpense),
     );
@@ -77,22 +79,26 @@ class _ExpensesState extends State<Expenses> {
     );
     if (_registeredExpenses.isNotEmpty) {
       mainContect = ExpensesList(
-            onRemoveExpense: _removeExpense,
-            expenses: _registeredExpenses,
-        );
+        onRemoveExpense: _removeExpense,
+        expenses: _registeredExpenses,
+      );
     }
     return Scaffold(
       appBar: AppBar(
         title: Text("Expense Tracker"),
         actions: [
-          IconButton(icon: Icon(Icons.add), onPressed: _openAddExpenseOverlay),
+          IconButton(
+            icon: Icon(Icons.add),
+            onPressed: _openAddExpenseOverlay,
+          ),
         ],
       ),
       body: Column(
         children: [
           Chart(expenses: _registeredExpenses),
           Expanded(
-            child: mainContect,),
+            child: mainContect,
+          ),
         ],
       ),
     );
